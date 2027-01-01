@@ -1,0 +1,6 @@
+FROM victoriametrics/victoria-metrics:v1.129.1@sha256:ab12985b467509f37e55835a314f0e6a60e3c82730ab3636666843135dea5033
+COPY --chmod=555 start /start
+USER 10001:10001
+ENV GOMAXPROCS=1 GOMEMLIMIT=12MiB
+EXPOSE 8080
+ENTRYPOINT ["/start", "metrics"]

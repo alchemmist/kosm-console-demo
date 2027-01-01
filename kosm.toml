@@ -1,0 +1,3 @@
+[service]
+name = "console-metrics"
+port = 8080
