@@ -1,0 +1,20 @@
+apiVersion: 1
+datasources:
+  - name: Demo Prometheus
+    type: prometheus
+    uid: fixture-prom
+    url: http://127.0.0.1:18428
+    access: proxy
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 5s
+      httpMethod: POST
+  - name: Demo Loki
+    type: loki
+    uid: fixture-loki
+    url: http://127.0.0.1:13100
+    access: proxy
+    editable: false
+    jsonData:
+      maxLines: 1000
