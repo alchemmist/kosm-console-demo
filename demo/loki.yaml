@@ -1,0 +1,53 @@
+auth_enabled: false
+server:
+  http_listen_address: 127.0.0.1
+  http_listen_port: 13100
+  grpc_listen_address: 127.0.0.1
+  grpc_listen_port: 19095
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: /tmp/loki
+  storage:
+    filesystem:
+      chunks_directory: /tmp/loki/chunks
+      rules_directory: /tmp/loki/rules
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+schema_config:
+  configs:
+    - from: 2024-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index: {prefix: index_, period: 24h}
+analytics:
+  reporting_enabled: false
+limits_config:
+  retention_period: 24h
+  max_global_streams_per_user: 256
+  max_query_length: 25h
+  max_query_parallelism: 2
+  tsdb_max_query_parallelism: 2
+  max_entries_limit_per_query: 1000
+  max_query_series: 256
+  query_timeout: 8s
+  split_queries_by_interval: 6h
+querier:
+  max_concurrent: 2
+ingester:
+  wal:
+    dir: /tmp/loki/wal
+    replay_memory_ceiling: 16MB
+  chunk_idle_period: 30m
+  chunk_encoding: snappy
+compactor:
+  working_directory: /tmp/loki/compactor
+  retention_enabled: true
+  delete_request_store: filesystem
+  retention_delete_worker_count: 1
+frontend:
+  max_outstanding_per_tenant: 20
+query_scheduler:
+  max_outstanding_requests_per_tenant: 20

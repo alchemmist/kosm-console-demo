@@ -1,0 +1,3 @@
+[service]
+name = "console-loki"
+port = 8080
